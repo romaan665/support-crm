@@ -35,15 +35,15 @@ function loadPage() {
         fetchTickets()
     }
 
-    if (path.includes("create-ticket.html")) {
+    if (path.includes("create-ticket")) {
         createTicket()
     }
 
-    if (path.includes("ticket-detail.html")) {
+    if (path.includes("ticket-detail")) {
         fetchTicketDetails()
     }
 
-    if (path.includes("update-ticket.html")) {
+    if (path.includes("update-ticket")) {
         updateTicket()
     }
 }
