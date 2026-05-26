@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support CRM</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+
+    <h2>Support CRM</h2>
+
+    <div class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="create-ticket.html">Create Ticket</a>
+
+    </div>
+
+</nav>
+
+    <div class="container">
+        <div class="theme-toggle">
+    <button onclick="toggleTheme()">
+        Dark Mode
+    </button>
+</div>
+
+        <h1>Support CRM Dashboard</h1>
+
+        <div class="top-bar">
+
+            <input type="text" id="search" placeholder="Search tickets">
+
+            <select id="status-filter">
+                <option value="">All</option>
+                <option value="Open">Open</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+            <a href="create-ticket.html">
+                <button>Create Ticket</button>
+            </a>
+
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+
+            <tbody id="ticket-list">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
