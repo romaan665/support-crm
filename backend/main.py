@@ -17,6 +17,46 @@ app.add_middleware(
 
 Base.metadata.create_all(bind=engine)
 
+db = SessionLocal()
+
+if db.query(models.Ticket).count() == 0:
+
+    sample_tickets = [
+
+        models.Ticket(
+            ticket_id="TKT-001",
+            customer_name="Shahid",
+            customer_email="shahid@gmail.com",
+            subject="Login Issue",
+            description="Unable to login into dashboard.",
+            status="Open"
+        ),
+
+        models.Ticket(
+            ticket_id="TKT-002",
+            customer_name="Ali",
+            customer_email="ali@gmail.com",
+            subject="Payment Failed",
+            description="Payment page not responding.",
+            status="Closed"
+        ),
+
+        models.Ticket(
+            ticket_id="TKT-003",
+            customer_name="Sarah",
+            customer_email="sarah@gmail.com",
+            subject="Bug Report",
+            description="Dashboard crashes after update.",
+            status="Open"
+        )
+    ]
+
+    db.add_all(sample_tickets)
+
+    db.commit()
+
+db.close()
+
 @app.get("/")
 def home():
     return {"message": "Support CRM API Running"}
