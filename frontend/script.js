@@ -79,37 +79,35 @@ async function fetchTickets() {
         ticketList.innerHTML += `
         
         
-        <tr>
+<tr>
 
-            <td class="${ticket.status === 'Open'
-    ? 'status-open'
-    : 'status-closed'}">
+    <td>${ticket.ticket_id}</td>
 
-    ${ticket.status}
+    <td>${ticket.customer_name}</td>
 
-</td>
+    <td>${ticket.customer_email}</td>
 
-            <td>${ticket.customer_name}</td>
+    <td>${ticket.subject}</td>
 
-            <td>${ticket.customer_email}</td>
+    <td class="${ticket.status === 'Open'
+        ? 'status-open'
+        : 'status-closed'}">
 
-            <td>${ticket.subject}</td>
+        ${ticket.status}
 
-            <td>${ticket.status}</td>
+    </td>
 
-            
+    <td>
+        <a href="ticket-detail.html?id=${ticket.id}">
+            <button>View</button>
+        </a>
+    </td>
 
-            <td>
-                <a href="ticket-detail.html?id=${ticket.id}">
-                    <button>View</button>
-                </a>
-            </td>
+    <td>
+        ${new Date(ticket.created_at).toLocaleDateString()}
+    </td>
 
-            <td>
-    ${new Date(ticket.created_at).toLocaleString()}
-</td>
-
-        </tr>
+</tr>
         `
     })
 }
